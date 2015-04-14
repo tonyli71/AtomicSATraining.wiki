@@ -14,6 +14,7 @@ cat **Dockerfile**
 `FROM rhel7:latest`<br>
 `USER root`<br>
 
+
 `MAINTAINER Maintainer_Name`<br>
 
 `# Fix per https://bugzilla.redhat.com/show_bug.cgi?id=1192200 `<br>
@@ -41,3 +42,14 @@ cat **Dockerfile**
 
 运行以下命令生成image：
 **docker build -t webwithdb .**
+
+使用您的容器
+-bash-4.2# **docker run -d -p 80:80 --name=mywebwithdb webwithdb**
+32175d40509c649b6d760525ee6c65e8ea87a1f47e9fc7d0ca79f22713543701
+-bash-4.2# docker ps
+CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS              PORTS                NAMES
+32175d40509c        webwithdb:latest    "/usr/sbin/httpd -D    10 seconds ago      Up 10 seconds       0.0.0.0:80->80/tcp   mywebwithdb
+
+-bash-4.2# **curl http://localhost/index.html**
+
+The Web Server is Running
