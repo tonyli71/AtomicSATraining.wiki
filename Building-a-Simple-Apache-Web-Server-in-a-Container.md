@@ -5,6 +5,7 @@ Web 服务器是一个最基本的例子用来说明容器是如何工作的。�
 创建以下DockerFile
 
 cat **Dockerfile**
+
 ``
 # Webserver container with CGI python script
 # Using RHEL 7 base image and Apache Web server
