@@ -6,14 +6,14 @@ Web 服务器是一个最基本的例子用来说明容器是如何工作的。�
 
 cat **Dockerfile**
 
-``
-# Webserver container with CGI python script
-# Using RHEL 7 base image and Apache Web server
-# Version 1
+`
+`# Webserver container with CGI python script`
+`# Using RHEL 7 base image and Apache Web server`
+`# Version 1`
 
-# Pull the rhel image from the local repository
-FROM rhel7:latest
-USER root
+`# Pull the rhel image from the local repository`
+`FROM rhel7:latest`
+`USER root`
 
 MAINTAINER Maintainer_Name
 
@@ -41,5 +41,6 @@ CMD ["-D", "FOREGROUND"]
 ENTRYPOINT ["/usr/sbin/httpd"]
 
 ``
+
 运行以下命令生成image：
 **docker build -t webwithdb .**
