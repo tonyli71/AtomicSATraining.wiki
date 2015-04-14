@@ -62,39 +62,39 @@ The Web Server is Running<br>
 
 -bash-4.2# curl http://localhost/index.html<br>
 
-<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+`<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">`
 
-<html><head>
+`<html><head>`
 
-<title>404 Not Found</title>
+`<title>404 Not Found</title>`
 
-</head><body>
+`</head><body>`
 
-<h1>Not Found</h1>
+`<h1>Not Found</h1>`
 
-<p>The requested URL /index.html was not found on this server.</p>
+`<p>The requested URL /index.html was not found on this server.</p>`
 
-</body></html>
+`</body></html>`
 
 -bash-4.2# vi /var/www/html/index.html<br>
 <br>
 -bash-4.2# curl http://localhost/index.html<br>
 <br>
-<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+`<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">`
 
-<html><head>
+`<html><head>`
 
-<title>403 Forbidden</title>
+`<title>403 Forbidden</title>`
 
-</head><body>
+`</head><body>`
 
-<h1>Forbidden</h1>
+`<h1>Forbidden</h1>`
 
-<p>You don't have permission to access /index.html
+`<p>You don't have permission to access /index.html`
 
-on this server.</p>
+`on this server.</p>`
 
-</body></html>
+`</body></html>`
 
 -bash-4.2# restorecon -Rv /var/www/html/index.html<br>
 <br>
