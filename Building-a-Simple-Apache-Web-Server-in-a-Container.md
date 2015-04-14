@@ -43,10 +43,10 @@ cat **Dockerfile**
 运行以下命令生成image：
 **docker build -t webwithdb .**
 
-使用您的容器
+使用您的容器<br>
 -bash-4.2# **docker run -d -p 80:80 --name=mywebwithdb webwithdb**<br>
 32175d40509c649b6d760525ee6c65e8ea87a1f47e9fc7d0ca79f22713543701<br>
--bash-4.2# docker ps<br>
+-bash-4.2# **docker ps**<br>
 CONTAINER ID        IMAGE               COMMAND                CREATED             STATUS              PORTS                NAMES<br>
 32175d40509c        webwithdb:latest    "/usr/sbin/httpd -D    10 seconds ago      Up 10 seconds       0.0.0.0:80->80/tcp   mywebwithdb<br>
 
