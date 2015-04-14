@@ -53,3 +53,54 @@ CONTAINER ID        IMAGE               COMMAND                CREATED          
 -bash-4.2# **curl http://localhost/index.html**<br>
 
 The Web Server is Running<br>
+
+在Web容器上装入自己的网页内容<br>
+<br>
+-bash-4.2# docker run -d -p 80:80 -v /var/www/html:/var/www/html   --name=mywebwithdb webwithdb<br>
+
+312758ba63ce620a01c2045e7f7a1380368c4686cb5ebe40b9b695ecb6f9788e<br>
+
+-bash-4.2# curl http://localhost/index.html<br>
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+
+<html><head>
+
+<title>404 Not Found</title>
+
+</head><body>
+
+<h1>Not Found</h1>
+
+<p>The requested URL /index.html was not found on this server.</p>
+
+</body></html>
+
+-bash-4.2# vi /var/www/html/index.html<br>
+<br>
+-bash-4.2# curl http://localhost/index.html<br>
+<br>
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+
+<html><head>
+
+<title>403 Forbidden</title>
+
+</head><body>
+
+<h1>Forbidden</h1>
+
+<p>You don't have permission to access /index.html
+
+on this server.</p>
+
+</body></html>
+
+-bash-4.2# restorecon -Rv /var/www/html/index.html<br>
+<br>
+restorecon reset /var/www/html/index.html context unconfined_u:object_r:var_t:s0->unconfined_u:object_r:httpd_sys_content_t:s0<br>
+<br>
+-bash-4.2# curl http://localhost/index.html<br>
+
+he he<br>
+
